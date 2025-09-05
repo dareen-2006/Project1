@@ -24,4 +24,18 @@ from os import listdir
 #       with this function
 # 
 def get_pet_labels(image_dir):
-   return None
+   in_files = listdir(image_dir)
+   results_dic = dict()
+   
+   for i in range(len(in_files)):
+      if in_files[i][0] != ".":
+       if in_files[i] not in results_dic:
+        results_dic[in_files[i]]=in_files[i].split('_')
+       else:
+              print("** Warning: Duplicate files exist in directory:", in_files[i])
+   for key , value in results_dic.items():
+      value.pop()
+      
+      results_dic[key]=[(' '.join(value)).lower()]
+      
+   return results_dic

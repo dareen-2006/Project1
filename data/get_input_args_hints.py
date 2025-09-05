@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # */AIPND-revision/intropyproject-classify-pet-images/get_input_args_hints.py
 #                                                                             
-# PROGRAMMER: Dareen Abu Aisheh
-# DATE CREATED: 29/8                                  
+# PROGRAMMER: 
+# DATE CREATED:                               
 # REVISED DATE: 
 # PURPOSE: This is a *hints* file to help guide students in creating the 
 #          function that retrieves the following 3 command line inputs from
@@ -42,19 +42,17 @@ def get_input_args():
      parse_args() -data structure that stores the command line arguments object  
     """
     # Creates parse 
-    parser = argparse.ArgumentParser()
+    
 
     # Creates 3 command line arguments args.dir for path to images files,
     # args.arch which CNN model to use for classification, args.labels path to
     # text file with names of dogs.
-    parser.add_argument('--dir', type=str, default='pet_images/', 
-                        help='path to folder of images')
+    
     # TODO: 1a. EDIT parse.add_argument statements BELOW to add type & help for:
     #          --arch - the CNN model architecture
     #          --dogfile - text file of names of dog breeds
-    parser.add_argument('--arch', default = 'vgg' , type=str,help='the CNN model architecture' )
-    parser.add_argument('--dogfile', default = 'dognames.txt' ,type=str ,help='text file that contains dog names')
+    
 
     # TODO: 1b. Replace None with parser.parse_args() parsed argument 
     # collection that you created with this function 
-    return parser.parse_args()
+    return None

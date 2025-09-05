@@ -68,23 +68,12 @@ def get_pet_labels(image_dir):
            #          accessed by in_files[idx]. Be certain to place the 
            #          extracted dog breed name in the variable pet_label 
            #          that's created as an empty string ABOVE
-           pet_label=in_files[idx].lower()
-           pet_label=os.path.splitext(pet_label)[0]
-           pet_label=pet_label.replace('-',' ')
-           pet_label=pet_label.replace('_',' ')
-           words = pet_label.split()
-           pet_label = " ".join([w for w in words if w.isalpha()]).strip()
+           
 
            # If filename doesn't already exist in dictionary add it and it's
            # pet label - otherwise print an error message because indicates 
            # duplicate files (filenames)
-           if in_files[idx] not in results_dic:
-              results_dic[in_files[idx]] = [pet_label]
-              
-           else:
-               print("** Warning: Duplicate files exist in directory:", 
-                     in_files[idx])
- 
+           
     # TODO 2b. Replace None with the results_dic dictionary that you created
     # with this function
-    return results_dic
+    return None

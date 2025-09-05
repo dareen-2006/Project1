@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # */AIPND-revision/intropyproject-classify-pet-images/calculates_results_stats.py
 #                                                                             
-# PROGRAMMER:
-# DATE CREATED:                                  
+# PROGRAMMER:Dareen Abu Aisheh
+# DATE CREATED: 4/9                                 
 # REVISED DATE: 
 # PURPOSE: Create a function calculates_results_stats that calculates the 
 #          statistics of the results of the programrun using the classifier's model 
@@ -68,6 +68,40 @@ def calculates_results_stats(results_dic):
                      and the previous topic Calculating Results in the class for details
                      on how to calculate the counts and statistics.
     """        
-    # Replace None with the results_stats_dic dictionary that you created with 
-    # this function 
-    return None
+    results_stats_dic =dict()
+    img_num=len(results_dic)
+    correct_dog_num=0
+    correct_non_dog_num=0
+    dog_num=0
+    not_dog_num=0
+    correct_breed_num=0
+    for key in results_dic:
+        if results_dic[key][3]==1 and results_dic[key][4]==1:
+            correct_dog_num+=1
+        if results_dic[key][3]==0 and results_dic[key][4]==0:
+            correct_non_dog_num+=1
+        if results_dic[key][3] == 1 and results_dic[key][2] == 1:
+            correct_breed_num+=1
+    for key in results_dic:
+        if results_dic[key][3]==1 :
+            dog_num+=1
+        elif results_dic[key][3]==0 :
+            not_dog_num+=1
+    results_stats_dic['n_images']=img_num
+    results_stats_dic['n_correct_dogs']=correct_dog_num
+    results_stats_dic['pct_correct_dogs']=(correct_dog_num/dog_num)*100
+    
+    if correct_non_dog_num>0:
+     results_stats_dic['n_correct_notdogs']=correct_non_dog_num
+     results_stats_dic['pct_correct_notdogs']=(correct_non_dog_num/not_dog_num)*100
+    else:
+     results_stats_dic['n_correct_notdogs']=0
+     results_stats_dic['pct_correct_notdogs']=0
+
+    results_stats_dic['n_correct_breed']=correct_breed_num
+    results_stats_dic['pct_correct_breed']=(correct_breed_num/dog_num)*100
+
+    results_stats_dic['n_dogs_img']=dog_num
+    results_stats_dic['n_notdogs_img']=not_dog_num
+
+    return results_stats_dic

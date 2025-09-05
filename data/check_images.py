@@ -36,9 +36,10 @@ from classify_images import classify_images
 from adjust_results4_isadog import adjust_results4_isadog
 from calculates_results_stats import calculates_results_stats
 from print_results import print_results
-
+import os
 # Main program function defined below
 def main():
+    
     # TODO 0: Measures total program runtime by collecting start time
     start_time = time() 
     
@@ -48,7 +49,7 @@ def main():
     # the collection of these command line arguments from the function call as
     # the variable in_arg
     in_arg = get_input_args()
-
+    
     # Function that checks command line arguments using in_arg  
     check_command_line_arguments(in_arg)
 
@@ -61,7 +62,6 @@ def main():
     # This function creates the results dictionary that contains the results, 
     # this dictionary is returned from the function call as the variable results
     results = get_pet_labels(in_arg.dir)
-
     # Function that checks Pet Images in the results Dictionary using results    
     check_creating_pet_image_labels(results)
 
@@ -74,11 +74,11 @@ def main():
     #             classify_images(in_arg.dir, results, in_arg.arch)
     # Creates Classifier Labels with classifier function, Compares Labels, 
     # and adds these results to the results dictionary - results
-    classify_images(None, results, None)
+    classify_images(in_arg.dir, results, in_arg.arch)
 
     # Function that checks Results Dictionary using results    
     check_classifying_images(results)    
-
+   
     
     # TODO 4: Define adjust_results4_isadog function within the file adjust_results4_isadog.py
     # Once the adjust_results4_isadog function has been defined replace 'None' 
@@ -88,7 +88,7 @@ def main():
     # Adjusts the results dictionary to determine if classifier correctly 
     # classified images as 'a dog' or 'not a dog'. This demonstrates if 
     # model can correctly classify dog images as dogs (regardless of breed)
-    adjust_results4_isadog(results, None)
+    adjust_results4_isadog(results, in_arg.dogfile)
 
     # Function that checks Results Dictionary for is-a-dog adjustment using results
     check_classifying_labels_as_dogs(results)
@@ -113,8 +113,9 @@ def main():
     #      print_results(results, results_stats, in_arg.arch, True, True)
     # Prints summary results, incorrect classifications of dogs (if requested)
     # and incorrectly classified breeds (if requested)
-    print_results(results, results_stats, None, True, True)
-    
+   
+    print_results(results, results_stats, in_arg.arch, True, True)
+  
    # TODO 0: Measure total program runtime by collecting end time
     end_time = time()
 
@@ -126,3 +127,22 @@ def main():
 # Call to main function to run the program
 if __name__ == "__main__":
     main()
+
+#I have added the 4m photos in the pet_images folder
+# ********** Report About the four added images ( Dog_01 , Dogg_02 , red_cat_01 , cube_toy_01) ******************
+# Vgg model
+# cat and cube_toy where correctly classified not dogs
+# Dog_01 where classified as golden retriever
+# Dogg_02 where classified as  airedale, airedale terrier
+
+# ********** Report About the four added images ( Dog_01 , Dogg_02 , red_cat_01 , cube_toy_01) ******************
+# Alexnet model
+# cat and cube_toy where correctly classified not dogs
+# Dog_01 where classified as golden retriever
+# Dogg_02 where classified as  lakeland terrier
+
+# ********** Report About the four added images ( Dog_01 , Dogg_02 , red_cat_01 , cube_toy_01) ******************
+# Resnet model
+# cat and cube_toy where correctly classified not dogs
+# Dog_01 where classified as golden retriever
+# Dogg_02 where classified as  lakeland terrier
